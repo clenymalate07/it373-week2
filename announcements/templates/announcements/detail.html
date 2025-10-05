@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ announcement.title }}{% endblock %}
+{% block content %}
+<h2>{{ announcement.title }}</h2>
+<p class="text-muted">{{ announcement.date_posted|date:"F j, Y" }}</p>
+
+<p id="content">
+  {{ announcement.content|truncatewords:30 }}
+  <span id="more" style="display:none;">{{ announcement.content|safe }}</span>
+</p>
+
+<button id="toggleBtn" class="btn btn-primary">Read more</button>
+
+<script>
+document.getElementById('toggleBtn').addEventListener('click', function() {
+    const more = document.getElementById('more');
+    const btn = this;
+    if (more.style.display === "none") {
+        more.style.display = "inline";
+        btn.textContent = "Show less";
+    } else {
+        more.style.display = "none";
+        btn.textContent = "Read more";
+    }
+});
+</script>
+
+{% endblock %}

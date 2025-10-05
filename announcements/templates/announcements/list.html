@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Announcements{% endblock %}
+{% block content %}
+<h2>Latest Announcements</h2>
+<ul class="list-group">
+    {% for a in announcements %}
+        <li class="list-group-item">
+            <a href="/announcements/{{ a.id }}/">{{ a.title }}</a>
+            <small class="text-muted d-block">{{ a.date_posted|date:"M d, Y" }}</small>
+        </li>
+    {% empty %}
+        <p>No announcements yet.</p>
+    {% endfor %}
+</ul>
+{% endblock %}
